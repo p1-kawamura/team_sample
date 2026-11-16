@@ -90,8 +90,16 @@ def index(request):
             item_list=Shouhin.objects.filter(joutai=1).order_by("rental_day")
         else:
             item_list=Shouhin.objects.filter(team=team,joutai=1).order_by("rental_day")
-  
 
+    # 返却期限
+    kigen_dic={}
+    for i in item_list:
+        if i.joutai==1:
+            kigen_alert=0
+            kigen=datetime.datetime.strptime(i.rental_day, "%Y-%m-%d").date() + datetime.timedelta(days=14)
+            if datetime.date.today() > kigen:
+                kigen_alert=1
+            kigen_dic[i.hontai_num]=[str(kigen),kigen_alert]
 
     team_list=["全店舗","東京","大阪","高松","福岡"]
     params={
@@ -106,6 +114,7 @@ def index(request):
         "size":size,
         "size_dic":size_dic,
         "item_list":item_list,
+        "kigen_dic":kigen_dic,
         "rental_now":rental_now,
         "rental_count":rental_count,
     }

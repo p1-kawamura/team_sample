@@ -340,41 +340,39 @@
             document.getElementById("hinban_enter").value="";
             document.getElementById("hinban").innerHTML="";
             var team = document.getElementById("team_select");
-            if (tanaban.value != ""){
-                $.ajax({
-                    'url': '{% url "sample:henshu_tanaban_change" %}',
-                    'type': 'POST',
-                    'data': {
-                        'team': team.value,
-                        'tana': tanaban.value,
-                        },
-                    'dataType': 'json'
-                })
-                .done(function(response){
-                    res=response.item_list;
-                    var str="";
-                    var rental="";
-                    for (var i of res){
-                        if (i.joutai == 0){
-                            rental="あり";
-                        } else if(i.joutai ==1){
-                            rental="貸出中";
-                        } else{
-                            rental="廃番";
-                        };
-                        str=str + "<div class='flex2 main_henshu' id='" + i.hontai_num + "' name='henshu_item'>" + 
-                            "<div style='width:100px;'>" + i.shouhin_num + "</div>" + 
-                            "<div style='width:300px;padding-right:15px'>" + i.shouhin_name + "</div>" + 
-                            "<div style='width:170px;'>" + i.color + "</div>" + 
-                            "<div style='width:100px;'>" + i.size + "</div>" + 
-                            "<div style='width:230px;'>" + i.tana + "</div>" + 
-                            "<div style='width:80px;'>" + rental + "</div>" + 
-                            "</div>";
+            $.ajax({
+                'url': '{% url "sample:henshu_tanaban_change" %}',
+                'type': 'POST',
+                'data': {
+                    'team': team.value,
+                    'tana': tanaban.value,
+                    },
+                'dataType': 'json'
+            })
+            .done(function(response){
+                res=response.item_list;
+                var str="";
+                var rental="";
+                for (var i of res){
+                    if (i.joutai == 0){
+                        rental="あり";
+                    } else if(i.joutai ==1){
+                        rental="貸出中";
+                    } else{
+                        rental="廃番";
                     };
-                    document.getElementById("item").innerHTML=str;
-                    list_click();
-                });
-            };
+                    str=str + "<div class='flex2 main_henshu' id='" + i.hontai_num + "' name='henshu_item'>" + 
+                        "<div style='width:100px;'>" + i.shouhin_num + "</div>" + 
+                        "<div style='width:300px;padding-right:15px'>" + i.shouhin_name + "</div>" + 
+                        "<div style='width:170px;'>" + i.color + "</div>" + 
+                        "<div style='width:100px;'>" + i.size + "</div>" + 
+                        "<div style='width:230px;'>" + i.tana + "</div>" + 
+                        "<div style='width:80px;'>" + rental + "</div>" + 
+                        "</div>";
+                };
+                document.getElementById("item").innerHTML=str;
+                list_click();
+            });        
         });
 
         

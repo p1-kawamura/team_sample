@@ -267,6 +267,15 @@ def henshu_hinban_click(request):
     return JsonResponse(d)
 
 
+# 編集_棚番変更
+def henshu_tanaban_change(request):
+    team=request.POST.get("team")
+    tana=request.POST.get("tana")
+    item_list=list(Shouhin.objects.filter(team=team,tana=tana).order_by("color","size_num").values())
+    d={"item_list":item_list}
+    return JsonResponse(d)
+
+
 # 編集_リストクリック
 def henshu_list_click(request):
     hontai_num=request.POST.get("hontai_num")
